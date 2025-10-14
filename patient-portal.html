@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal - HealthQueue</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/time-controls.css">
+    
+    <!-- Section Navigation -->
+    <script src="js/section-navigation.js"></script>
+    
+    <style>
+        body {
+            background: #f8fafc;
+        }
+        
+        .patient-portal {
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .portal-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+        }
+        
+        .portal-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .portal-title i {
+            font-size: 36px;
+        }
+        
+        .portal-title h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .portal-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-left: 52px;
+        }
+        
+        .section-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .nav-button {
+            flex: 1;
+            padding: 12px 24px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .nav-button:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+        
+        .nav-button.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        /* Token Lookup */
+        .token-lookup {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .lookup-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .lookup-header h2 {
+            font-size: 24px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .lookup-header p {
+            color: #64748b;
+        }
+        
+        .lookup-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .lookup-input {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .lookup-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        .lookup-button {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lookup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .action-icon.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .action-icon.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .action-icon.purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+        .action-icon.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        
+        .action-card h3 {
+            font-size: 18px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .action-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* Info Banner */
+        .info-banner {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .info-banner i {
+            font-size: 32px;
+            color: #3b82f6;
+        }
+        
+        .info-banner-content h4 {
+            margin: 0 0 4px 0;
+            color: #1e40af;
+            font-size: 16px;
+        }
+        
+        .info-banner-content p {
+            margin: 0;
+            color: #1e40af;
+            font-size: 14px;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+        
+        .empty-state h3 {
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        
+        .empty-state p {
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+        
+        @media (max-width: 768px) {
+            .section-nav {
+                flex-direction: column;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .lookup-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="patient-portal">
+    <!-- Header -->
+    <div class="portal-header">
+        <div class="portal-title">
+            <i class="fas fa-user-circle"></i>
+            <h1>Patient Portal</h1>
+        </div>
+        <p class="portal-subtitle">Track your queue status, view medical history, and manage appointments</p>
+    </div>
+    
+    <!-- Section Navigation -->
+    <div class="section-nav">
+        <button class="nav-button active" onclick="showSection('status')">
+            <i class="fas fa-clock"></i>
+            <span>Queue Status</span>
+        </button>
+        <button class="nav-button" onclick="showSection('history')">
+            <i class="fas fa-file-medical"></i>
+            <span>My History</span>
+        </button>
+        <button class="nav-button" onclick="showSection('doctors')">
+            <i class="fas fa-user-md"></i>
+            <span>Find Doctor</span>
+        </button>
+        <button class="nav-button" onclick="showSection('register')">
+            <i class="fas fa-plus-circle"></i>
+            <span>Get Token</span>
+        </button>
+    </div>
+    
+    <!-- Queue Status Section -->
+    <div id="status" class="content-section active">
+        <!-- Token Lookup -->
+        <div class="token-lookup">
+            <div class="lookup-header">
+                <h2><i class="fas fa-search"></i> Check Your Queue Status</h2>
+                <p>Enter your token number to see your current position and wait time</p>
+            </div>
+            <div class="lookup-form">
+                <input type="number" id="tokenInput" class="lookup-input" placeholder="Enter Token #" min="1">
+                <button class="lookup-button" onclick="lookupToken()">
+                    <i class="fas fa-search"></i> Check Status
+                </button>
+            </div>
+        </div>
+        
+        <!-- Status Display (will be populated dynamically) -->
+        <div id="statusDisplay"></div>
+        
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <i class="fas fa-info-circle"></i>
+            <div class="info-banner-content">
+                <h4>Real-Time Updates</h4>
+                <p>Your queue status is updated in real-time. You'll receive WhatsApp notifications as your turn approaches.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Medical History Section -->
+    <div id="history" class="content-section">
+        <div class="quick-actions">
+            <a href="patient-history.html" class="action-card">
+                <div class="action-icon blue">
+                    <i class="fas fa-file-medical-alt"></i>
+                </div>
+                <h3>Medical Records</h3>
+                <p>View your complete medical history, consultations, and prescriptions</p>
+            </a>
+            
+            <a href="special-care.html" class="action-card">
+                <div class="action-icon green">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Special Care Programs</h3>
+                <p>Track pregnancy care, diabetes management, and chronic conditions</p>
+            </a>
+            
+            <a href="analytics.html" class="action-card">
+                <div class="action-icon purple">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Health Analytics</h3>
+                <p>View your health trends and vitals over time</p>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Find Doctor Section -->
+    <div id="doctors" class="content-section">
+        <div class="empty-state">
+            <i class="fas fa-stethoscope"></i>
+            <h3>Doctor Directory</h3>
+            <p>Search for specialists by disease or specialization</p>
+            <a href="doctor-directory.html" class="btn btn-primary btn-large">
+                <i class="fas fa-search"></i> Browse Doctors
+            </a>
+        </div>
+    </div>
+    
+    <!-- Register Section -->
+    <div id="register" class="content-section">
+        <div class="empty-state">
+            <i class="fas fa-ticket-alt"></i>
+            <h3>Get Your Token</h3>
+            <p>Register to join the queue and receive your token number</p>
+            <a href="patient-registration.html" class="btn btn-primary btn-large">
+                <i class="fas fa-plus-circle"></i> Register Now
+            </a>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/time-manager.js"></script>
+    <script src="js/patient-time-display.js"></script>
+    
+    <script>
+        // Section Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all buttons
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activate corresponding button
+            event.target.closest('.nav-button').classList.add('active');
+        }
+        
+        // Token Lookup
+        function lookupToken() {
+            const tokenNumber = parseInt(document.getElementById('tokenInput').value);
+            
+            if (!tokenNumber) {
+                showAlert('Please enter a valid token number', 'error');
+                return;
+            }
+            
+            // Get patient from queue
+            const queue = window.HealthQueue ? window.HealthQueue.queue : [];
+            const patient = queue.find(p => p.token === tokenNumber);
+            
+            if (!patient) {
+                showNotFoundState();
+                return;
+            }
+            
+            // Display patient time info
+            displayPatientStatus(patient);
+        }
+        
+        function displayPatientStatus(patient) {
+            const statusDisplay = document.getElementById('statusDisplay');
+            
+            // Get time data
+            let timeData = patient;
+            if (window.TimeManager) {
+                timeData = window.TimeManager.getPatientTimeData(patient.id) || patient;
+            }
+            
+            statusDisplay.innerHTML = `
+                <div class="patient-time-view">
+                    <!-- Hero Status -->
+                    <div class="status-hero">
+                        <div class="status-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <h2>Your Turn Soon!</h2>
+                        <div class="token-display">Token #${timeData.token}</div>
+                    </div>
+                    
+                    <!-- Main Time Info -->
+                    <div class="main-time-card">
+                        <div class="time-header">
+                            <i class="fas fa-clock"></i>
+                            <span>Estimated Wait Time</span>
+                        </div>
+                        <div class="time-main-value">${timeData.estimatedWait || 'Calculating...'} ${timeData.estimatedWait ? 'minutes' : ''}</div>
+                        <div class="time-slot-display">
+                            <i class="fas fa-calendar"></i>
+                            ${timeData.estimatedTimeSlot ? 'Expected: ' + timeData.estimatedTimeSlot : 'Time slot being calculated...'}
+                        </div>
+                    </div>
+                    
+                    <!-- Queue Position -->
+                    <div class="position-card">
+                        <div class="position-circle">
+                            <div class="position-number">${timeData.patientsAhead !== undefined ? timeData.patientsAhead : '?'}</div>
+                            <div class="position-label">patients ahead</div>
+                        </div>
+                        <div class="position-status">
+                            ${timeData.position === 1 ? 
+                                '<span class="status-next">✨ You\'re Next!</span>' :
+                                timeData.patientsAhead <= 2 ?
+                                '<span class="status-soon">⏰ Your turn soon</span>' :
+                                '<span class="status-wait">⏳ Please wait</span>'
+                            }
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress-section">
+                        <div class="progress-label">Queue Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${calculateProgress(timeData)}%"></div>
+                        </div>
+                        <div class="progress-text">Position ${timeData.position || '?'} of ${queue.length}</div>
+                    </div>
+                    
+                    <!-- Patient Info -->
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <i class="fas fa-user"></i>
+                            <div class="info-content">
+                                <div class="info-label">Name</div>
+                                <div class="info-value">${patient.name}</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-phone"></i>
+                            <div class="info-content">
+                                <div class="info-label">Phone</div>
+                                <div class="info-value">${patient.phone}</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-notes-medical"></i>
+                            <div class="info-content">
+                                <div class="info-label">Symptoms</div>
+                                <div class="info-value">${patient.symptoms}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="updates-section">
+                        <h4><i class="fas fa-bell"></i> Notifications</h4>
+                        <div class="update-options">
+                            <button class="btn btn-whatsapp" onclick="enableWhatsAppUpdates('${patient.id}')">
+                                <i class="fab fa-whatsapp"></i> Get WhatsApp Updates
+                            </button>
+                            <button class="btn btn-secondary" onclick="lookupToken()">
+                                <i class="fas fa-sync"></i> Refresh Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showNotFoundState() {
+            const statusDisplay = document.getElementById('statusDisplay');
+            statusDisplay.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>Token Not Found</h3>
+                    <p>We couldn't find a patient with that token number in the current queue.</p>
+                    <p style="color: #64748b; font-size: 14px; margin-top: 8px;">
+                        Please check your token number or register to get a new token.
+                    </p>
+                    <a href="patient-registration.html" class="btn btn-primary" style="margin-top: 16px;">
+                        <i class="fas fa-plus-circle"></i> Register Now
+                    </a>
+                </div>
+            `;
+        }
+        
+        function calculateProgress(patient) {
+            const queue = window.HealthQueue ? window.HealthQueue.queue : [];
+            if (queue.length === 0) return 0;
+            
+            const position = patient.position || queue.findIndex(p => p.id === patient.id) + 1;
+            return Math.round(((queue.length - position + 1) / queue.length) * 100);
+        }
+        
+        function enableWhatsAppUpdates(patientId) {
+            if (window.TimeNotificationSystem) {
+                const patient = window.HealthQueue.queue.find(p => p.id === patientId);
+                if (patient) {
+                    window.TimeNotificationSystem.sendRegistrationConfirmation(patient);
+                    showAlert('WhatsApp updates enabled! You will receive notifications as your turn approaches.', 'success');
+                }
+            } else {
+                showAlert('WhatsApp notification system is initializing...', 'info');
+            }
+        }
+        
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `toast toast-${type} show`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 3000);
+        }
+        
+        // Auto-refresh queue data
+        setInterval(() => {
+            const tokenInput = document.getElementById('tokenInput');
+            if (tokenInput.value) {
+                lookupToken();
+            }
+        }, 30000); // Refresh every 30 seconds
+    </script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Dashboard - HealthQueue</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/time-controls.css">
+    
+    <!-- Section Navigation -->
+    <script src="js/section-navigation.js"></script>
+    
+    <style>
+        body {
+            background: var(--gray-50);
+        }
+        
+        .dashboard {
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            background: white;
+            padding: 24px 32px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .dashboard-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .dashboard-title i {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+        
+        .dashboard-title h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        
+        .dashboard-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition-normal);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .stat-icon.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .stat-icon.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .stat-icon.yellow { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .stat-icon.purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+        
+        .stat-info h3 {
+            font-size: 2rem;
+            margin-bottom: 4px;
+            color: var(--gray-900);
+        }
+        
+        .stat-info p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .queue-panel,
+        .actions-panel {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 32px;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .panel-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 48px 14px 48px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition-normal);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+        
+        .patient-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .patient-table th {
+            background: var(--gray-50);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .patient-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .patient-table tr:hover {
+            background: var(--gray-50);
+        }
+        
+        .token-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-badge.waiting {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-badge.in-progress {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .status-badge.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: var(--success-green-dark);
+        }
+        
+        .btn-info {
+            background: var(--info-blue);
+            color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .quick-action-card {
+            background: var(--gray-50);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            border: 2px solid transparent;
+        }
+        
+        .quick-action-card:hover {
+            background: white;
+            border-color: var(--primary-blue);
+            transform: translateX(8px);
+        }
+        
+        .quick-action-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .quick-action-card h3 i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quick-action-card p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-left: 52px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .patient-table {
+                font-size: 0.85rem;
+            }
+            
+            .patient-table th,
+            .patient-table td {
+                padding: 12px 8px;
+            }
+            
+            .dashboard-header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <i class="fas fa-user-nurse"></i>
+                <div>
+                    <h1>Nurse Dashboard</h1>
+                    <p style="color: var(--gray-600); margin: 4px 0 0 0;">Welcome back, Nurse</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-actions">
+                <a href="analytics.html" class="btn btn-secondary">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalPatients">0</h3>
+                    <p>Total Patients Today</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon yellow">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="waitingCount">0</h3>
+                    <p>Waiting in Queue</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed Today</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="followUpCount">0</h3>
+                    <p>Pending Follow-ups</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Time Management Control Panel -->
+        <div id="timeControlPanelContainer"></div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Queue Panel -->
+            <div class="queue-panel">
+                <div class="panel-header">
+                    <h2>
+                        <i class="fas fa-list-ol"></i>
+                        Patient Queue
+                    </h2>
+                    <button class="btn btn-primary" onclick="refreshQueue()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchPatient" placeholder="Search by name, token, or phone...">
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Token</th>
+                                <th>Patient Name</th>
+                                <th>Age</th>
+                                <th>Symptoms</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queueTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Actions Panel -->
+            <div class="actions-panel">
+                <div class="panel-header">
+                    <h2>
+                        <i class="fas fa-bolt"></i>
+                        Quick Actions
+                    </h2>
+                </div>
+                
+                <div class="quick-action-card" onclick="viewAllPatients()">
+                    <h3>
+                        <i class="fas fa-users"></i>
+                        View All Patients
+                    </h3>
+                    <p>See complete patient list and history</p>
+                </div>
+                
+                <div class="quick-action-card" onclick="viewFollowUps()">
+                    <h3>
+                        <i class="fas fa-calendar-alt"></i>
+                        Follow-up Reminders
+                    </h3>
+                    <p>Manage and send follow-up reminders</p>
+                </div>
+                
+                <div class="quick-action-card" onclick="location.href='analytics.html'">
+                    <h3>
+                        <i class="fas fa-chart-bar"></i>
+                        View Analytics
+                    </h3>
+                    <p>Check wait times and performance metrics</p>
+                </div>
+                
+                <div class="quick-action-card" onclick="exportData()">
+                    <h3>
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </h3>
+                    <p>Download patient records as CSV</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/animations.js"></script>
+    
+    <script>
+        // Load dashboard data
+        function loadDashboard() {
+            updateDashboardStats();
+            renderQueueTable();
+            
+            console.log('📊 Dashboard loaded');
+        }
+        
+        function updateDashboardStats() {
+            const today = window.HealthQueue.getTodayPatients();
+            const waiting = window.HealthQueue.getWaitingPatients();
+            const completed = today.filter(p => p.status === 'completed');
+            const followUps = window.HealthQueue.getUpcomingFollowUps();
+            
+            document.getElementById('totalPatients').textContent = today.length;
+            document.getElementById('waitingCount').textContent = waiting.length;
+            document.getElementById('completedCount').textContent = completed.length;
+            document.getElementById('followUpCount').textContent = followUps.length;
+        }
+        
+        function renderQueueTable() {
+            const tbody = document.getElementById('queueTableBody');
+            const patients = window.HealthQueue.getTodayPatients();
+            
+            if (patients.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--gray-500);">
+                            <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 16px; display: block;"></i>
+                            No patients in queue yet
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = patients.map(patient => `
+                <tr>
+                    <td><span class="token-badge">${patient.token}</span></td>
+                    <td><strong>${patient.name}</strong><br><small>${patient.phone}</small></td>
+                    <td>${patient.age}/${patient.gender[0].toUpperCase()}</td>
+                    <td>${patient.symptoms}</td>
+                    <td><span class="status-badge ${patient.status}">${patient.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            ${patient.status === 'waiting' ? `
+                                <button class="btn-small btn-success" onclick="markAsCompleted(${patient.id})">
+                                    <i class="fas fa-check"></i> Complete
+                                </button>
+                            ` : ''}
+                            <button class="btn-small btn-info" onclick="addFollowUp(${patient.id})">
+                                <i class="fas fa-calendar-plus"></i> Follow-up
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function markAsCompleted(patientId) {
+            window.HealthQueue.updatePatientStatus(patientId, 'completed');
+            window.HealthQueue.showNotification('Patient marked as completed', 'success');
+            updateDashboardStats();
+            renderQueueTable();
+        }
+        
+        function addFollowUp(patientId) {
+            const patient = window.HealthQueue.AppState.patients.find(p => p.id === patientId);
+            if (!patient) return;
+            
+            const followUpDate = prompt('Enter follow-up date (YYYY-MM-DD):');
+            if (!followUpDate) return;
+            
+            const notes = prompt('Enter follow-up notes:');
+            
+            window.HealthQueue.addFollowUp({
+                patientId: patient.id,
+                patientName: patient.name,
+                phone: patient.phone,
+                followUpDate: followUpDate,
+                notes: notes || 'Regular follow-up'
+            });
+            
+            window.HealthQueue.showNotification('Follow-up scheduled successfully', 'success');
+            updateDashboardStats();
+        }
+        
+        function refreshQueue() {
+            window.HealthQueue.showNotification('Refreshing queue...', 'info');
+            setTimeout(() => {
+                renderQueueTable();
+                updateDashboardStats();
+                window.HealthQueue.showNotification('Queue refreshed', 'success');
+            }, 500);
+        }
+        
+        // Search functionality
+        document.getElementById('searchPatient').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#queueTableBody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+        
+        function viewAllPatients() {
+            window.HealthQueue.showNotification('Loading all patients...', 'info');
+        }
+        
+        function viewFollowUps() {
+            window.HealthQueue.showNotification('Loading follow-ups...', 'info');
+        }
+        
+        function exportData() {
+            const patients = window.HealthQueue.getTodayPatients();
+            const csv = convertToCSV(patients);
+            downloadCSV(csv, 'patients_' + new Date().toISOString().split('T')[0] + '.csv');
+        }
+        
+        function convertToCSV(data) {
+            const headers = ['Token', 'Name', 'Age', 'Gender', 'Phone', 'Symptoms', 'Status', 'Registration Time'];
+            const rows = data.map(p => [
+                p.token, p.name, p.age, p.gender, p.phone, p.symptoms, p.status, new Date(p.registrationTime).toLocaleString()
+            ]);
+            
+            return [headers, ...rows].map(row => row.join(',')).join('\n');
+        }
+        
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            window.HealthQueue.showNotification('Data exported successfully', 'success');
+        }
+        
+        // Initialize dashboard
+        loadDashboard();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+            updateDashboardStats();
+            renderQueueTable();
+        }, 30000);
+    </script>
+    
+    <!-- Time Management Scripts -->
+    <script src="js/time-manager.js"></script>
+    <script src="js/nurse-time-control.js"></script>
+    <script src="js/patient-time-display.js"></script>
+    <script src="js/time-notifications.js"></script>
+    <script src="js/queue-time-updater.js"></script>
+    
+    <script>
+        // Initialize time management system
+        window.addEventListener('DOMContentLoaded', function() {
+            // Render time control panel
+            window.NurseTimeControl.renderControlPanel('timeControlPanelContainer');
+            
+            // Integrate with existing queue
+            if (window.HealthQueue) {
+                window.QueueTimeUpdater.healthQueue = window.HealthQueue;
+                window.QueueTimeUpdater.integrateWithHealthQueue();
+                
+                // Initial sync
+                window.QueueTimeUpdater.syncQueueWithTimeManager();
+            }
+            
+            // Listen for queue updates and update time display
+            window.addEventListener('queueUpdated', function(e) {
+                renderQueueTable();
+                updateDashboardStats();
+            });
+            
+            console.log('✅ Time management system integrated with Nurse Dashboard');
+        });
+    </script>
+</body>
+</html>

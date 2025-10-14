@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration - HealthQueue</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Section Navigation -->
+    <script src="js/section-navigation.js"></script>
+    
+    <style>
+        .registration-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .registration-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            padding: 40px;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .registration-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .registration-header i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+        }
+        
+        .registration-header h1 {
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .registration-header p {
+            color: var(--gray-600);
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .form-group label i {
+            margin-right: 8px;
+            color: var(--primary-blue);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition-normal);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: var(--transition-fast);
+        }
+        
+        .back-link:hover {
+            gap: 12px;
+        }
+        
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .success-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        .success-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .token-display {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+        
+        .token-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .token-number {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+        
+        .wait-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 24px 0;
+            padding: 20px;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+        
+        .wait-item {
+            text-align: center;
+        }
+        
+        .wait-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .wait-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-top: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .registration-container {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-page">
+        <div class="registration-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="registration-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>Patient Registration</h1>
+                <p>Fill in your details to get a queue token</p>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="patientName">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input type="text" id="patientName" name="name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientAge">
+                            <i class="fas fa-birthday-cake"></i> Age
+                        </label>
+                        <input type="number" id="patientAge" name="age" required min="1" max="120" placeholder="Age">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientGender">
+                            <i class="fas fa-venus-mars"></i> Gender
+                        </label>
+                        <select id="patientGender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientPhone">
+                        <i class="fas fa-phone"></i> Phone Number
+                    </label>
+                    <input type="tel" id="patientPhone" name="phone" required placeholder="+91 9876543210" pattern="[+0-9\s\-()]+">
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientSymptoms">
+                        <i class="fas fa-notes-medical"></i> Symptoms / Reason for Visit
+                    </label>
+                    <textarea id="patientSymptoms" name="symptoms" required placeholder="Describe your symptoms or reason for visiting..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Register & Get Token</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="success-modal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            
+            <h2>Registration Successful!</h2>
+            <p style="color: var(--gray-600); margin: 16px 0;">Your queue token has been generated</p>
+            
+            <div class="token-display">
+                <div class="token-label">Your Token Number</div>
+                <div class="token-number" id="generatedToken">HQ1234</div>
+            </div>
+            
+            <div class="wait-info">
+                <div class="wait-item">
+                    <div class="wait-value" id="queuePosition">5</div>
+                    <div class="wait-label">Position in Queue</div>
+                </div>
+                <div class="wait-item">
+                    <div class="wait-value" id="estimatedWait">45</div>
+                    <div class="wait-label">Estimated Wait (min)</div>
+                </div>
+            </div>
+            
+            <p style="color: var(--gray-600); font-size: 0.95rem; margin: 16px 0;">
+                <i class="fas fa-info-circle"></i> Please save this token number. You will receive SMS updates about your queue status.
+            </p>
+            
+            <button class="btn btn-primary btn-large" onclick="closeSuccessModal()" style="margin-top: 20px;">
+                <i class="fas fa-home"></i> Back to Home
+            </button>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/animations.js"></script>
+    
+    <script>
+        // Form submission handler
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('patientName').value,
+                age: document.getElementById('patientAge').value,
+                gender: document.getElementById('patientGender').value,
+                phone: document.getElementById('patientPhone').value,
+                symptoms: document.getElementById('patientSymptoms').value
+            };
+            
+            // Register patient using HealthQueue API
+            const patient = window.HealthQueue.registerPatient(formData);
+            
+            // Display success modal
+            displaySuccessModal(patient);
+            
+            // Reset form
+            this.reset();
+            
+            // Show notification
+            window.HealthQueue.showNotification('Patient registered successfully!', 'success');
+        });
+        
+        function displaySuccessModal(patient) {
+            // Update modal with patient data
+            document.getElementById('generatedToken').textContent = patient.token;
+            document.getElementById('queuePosition').textContent = patient.position;
+            document.getElementById('estimatedWait').textContent = patient.estimatedWaitTime;
+            
+            // Show modal
+            const modal = document.getElementById('successModal');
+            modal.style.display = 'flex';
+            modal.style.animation = 'modalFadeIn 0.3s ease';
+        }
+        
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.style.animation = 'modalFadeIn 0.3s ease reverse';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                window.location.href = 'index.html';
+            }, 300);
+        }
+        
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>

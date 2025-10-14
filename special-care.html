@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Care Programs - HealthQueue</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Section Navigation -->
+    <script src="js/section-navigation.js"></script>
+    
+    <style>
+        .special-care-page {
+            min-height: 100vh;
+            background: var(--gray-50);
+            padding: 20px;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .program-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            border-left: 6px solid var(--primary-blue);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .program-card.pregnancy {
+            border-left-color: #ec4899;
+        }
+        
+        .program-card.diabetes {
+            border-left-color: #f59e0b;
+        }
+        
+        .program-card.chronic {
+            border-left-color: #8b5cf6;
+        }
+        
+        .program-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .program-card.pregnancy .program-icon {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+        }
+        
+        .program-card.diabetes .program-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .program-card.chronic .program-icon {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        
+        .program-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--gray-100);
+        }
+        
+        .stat-box {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        
+        .care-module {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            display: none;
+        }
+        
+        .care-module.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 3px solid var(--gray-200);
+        }
+        
+        .module-header h2 {
+            font-size: 2.25rem;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .pregnancy-tracker {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 32px;
+        }
+        
+        .trimester-info {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        
+        .trimester-info h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        
+        .week-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        
+        .trimester-progress {
+            background: rgba(255, 255, 255, 0.2);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .trimester-progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: 6px;
+            transition: width 1s ease;
+        }
+        
+        .milestones-list {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .milestone-card {
+            background: var(--gray-50);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ec4899;
+            transition: var(--transition-normal);
+        }
+        
+        .milestone-card:hover {
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .milestone-card.completed {
+            opacity: 0.6;
+            border-left-color: var(--success-green);
+        }
+        
+        .milestone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .diabetes-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .sugar-readings {
+            background: var(--gray-50);
+            padding: 24px;
+            border-radius: 12px;
+        }
+        
+        .reading-card {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .reading-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+        
+        .reading-value.normal {
+            color: var(--success-green);
+        }
+        
+        .reading-value.high {
+            color: var(--error-red);
+        }
+        
+        .reading-value.low {
+            color: var(--warning-yellow);
+        }
+        
+        .diet-plan {
+            background: var(--gray-50);
+            padding: 24px;
+            border-radius: 12px;
+        }
+        
+        .meal-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--warning-yellow);
+        }
+        
+        .meal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .meal-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--warning-yellow);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .checkup-schedule {
+            background: var(--gray-50);
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 24px;
+        }
+        
+        .checkup-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .checkup-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .checkup-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .checkup-status.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .checkup-status.overdue {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        @media (max-width: 1024px) {
+            .pregnancy-tracker,
+            .diabetes-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="special-care-page">
+        <div class="page-header" style="background: white; padding: 32px; border-radius: 16px; box-shadow: var(--shadow-md); margin-bottom: 24px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 12px;">
+                <i class="fas fa-heartbeat"></i> Special Care Programs
+            </h1>
+            <p style="color: var(--gray-600); font-size: 1.1rem;">
+                Specialized tracking for pregnancy, diabetes, and chronic conditions
+            </p>
+            <button class="btn btn-secondary" onclick="location.href='nurse-dashboard.html'" style="margin-top: 20px;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+        </div>
+        
+        <!-- Programs Overview -->
+        <div class="programs-grid">
+            <div class="program-card pregnancy" onclick="showCareModule('pregnancy')">
+                <div class="program-icon">
+                    <i class="fas fa-baby-carriage"></i>
+                </div>
+                <h3 style="font-size: 1.75rem; margin-bottom: 8px;">Pregnancy Care</h3>
+                <p style="color: var(--gray-600);">
+                    Antenatal care, trimester tracking, and milestone monitoring
+                </p>
+                <div class="program-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" style="color: #ec4899;">45</div>
+                        <div class="stat-label">Active Patients</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" style="color: #ec4899;">12</div>
+                        <div class="stat-label">Due This Month</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="program-card diabetes" onclick="showCareModule('diabetes')">
+                <div class="program-icon">
+                    <i class="fas fa-syringe"></i>
+                </div>
+                <h3 style="font-size: 1.75rem; margin-bottom: 8px;">Diabetes Management</h3>
+                <p style="color: var(--gray-600);">
+                    Sugar level tracking, diet plans, and medication schedules
+                </p>
+                <div class="program-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" style="color: #f59e0b;">128</div>
+                        <div class="stat-label">Active Patients</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" style="color: #f59e0b;">95%</div>
+                        <div class="stat-label">Controlled</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="program-card chronic" onclick="showCareModule('chronic')">
+                <div class="program-icon">
+                    <i class="fas fa-procedures"></i>
+                </div>
+                <h3 style="font-size: 1.75rem; margin-bottom: 8px;">Chronic Care</h3>
+                <p style="color: var(--gray-600);">
+                    Heart disease, hypertension, and long-term condition management
+                </p>
+                <div class="program-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" style="color: #8b5cf6;">87</div>
+                        <div class="stat-label">Active Patients</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" style="color: #8b5cf6;">210</div>
+                        <div class="stat-label">Total Visits</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pregnancy Care Module -->
+        <div id="pregnancyModule" class="care-module">
+            <div class="module-header">
+                <h2>
+                    <i class="fas fa-baby-carriage" style="color: #ec4899;"></i>
+                    Pregnancy Care Tracker
+                </h2>
+                <button class="btn btn-outline" onclick="hideAllModules()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            
+            <div class="pregnancy-tracker">
+                <div class="trimester-info">
+                    <h3>Current Progress</h3>
+                    <div class="week-display" id="currentWeek">24</div>
+                    <p style="font-size: 1.25rem; opacity: 0.95;">Weeks</p>
+                    
+                    <div style="margin: 24px 0;">
+                        <h4 style="color: white; margin-bottom: 8px;">Second Trimester</h4>
+                        <div class="trimester-progress">
+                            <div class="trimester-progress-bar" style="width: 60%;"></div>
+                        </div>
+                        <p style="font-size: 0.9rem; margin-top: 8px; opacity: 0.9;">16 weeks remaining</p>
+                    </div>
+                    
+                    <button class="btn btn-light" onclick="updatePregnancyWeek()" style="margin-top: 20px; width: 100%;">
+                        <i class="fas fa-edit"></i> Update Week
+                    </button>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 1.5rem;">
+                        <i class="fas fa-tasks"></i> Antenatal Care Milestones
+                    </h3>
+                    
+                    <div class="milestones-list" id="milestonesList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="scheduleAntenatalVisit()" style="margin-top: 20px;">
+                        <i class="fas fa-calendar-plus"></i> Schedule Next Visit
+                    </button>
+                </div>
+            </div>
+            
+            <div class="checkup-schedule" style="margin-top: 32px;">
+                <h3 style="margin-bottom: 20px;">
+                    <i class="fas fa-clipboard-list"></i> Upcoming Checkups
+                </h3>
+                <div id="pregnancyCheckups">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diabetes Care Module -->
+        <div id="diabetesModule" class="care-module">
+            <div class="module-header">
+                <h2>
+                    <i class="fas fa-syringe" style="color: #f59e0b;"></i>
+                    Diabetes Management Dashboard
+                </h2>
+                <button class="btn btn-outline" onclick="hideAllModules()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            
+            <div class="diabetes-dashboard">
+                <div>
+                    <h3 style="margin-bottom: 20px;">
+                        <i class="fas fa-chart-line"></i> Blood Sugar Readings
+                    </h3>
+                    
+                    <div style="background: var(--gray-50); padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+                        <canvas id="sugarTrendChart" style="height: 250px;"></canvas>
+                    </div>
+                    
+                    <div class="sugar-readings" id="sugarReadings">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="addSugarReading()" style="width: 100%; margin-top: 12px;">
+                        <i class="fas fa-plus"></i> Add New Reading
+                    </button>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px;">
+                        <i class="fas fa-utensils"></i> Personalized Diet Plan
+                    </h3>
+                    
+                    <div class="diet-plan" id="dietPlan">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="sendDietReminder()" style="width: 100%; margin-top: 12px;">
+                        <i class="fas fa-bell"></i> Send Diet Reminders
+                    </button>
+                </div>
+            </div>
+            
+            <div class="checkup-schedule" style="margin-top: 32px;">
+                <h3 style="margin-bottom: 20px;">
+                    <i class="fas fa-calendar-check"></i> Regular Checkup Schedule
+                </h3>
+                <div id="diabetesCheckups">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chronic Care Module -->
+        <div id="chronicModule" class="care-module">
+            <div class="module-header">
+                <h2>
+                    <i class="fas fa-procedures" style="color: #8b5cf6;"></i>
+                    Chronic Condition Management
+                </h2>
+                <button class="btn btn-outline" onclick="hideAllModules()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            
+            <div style="text-align: center; padding: 60px; color: var(--gray-500);">
+                <i class="fas fa-heartbeat" style="font-size: 4rem; margin-bottom: 20px; color: #8b5cf6;"></i>
+                <h3>Chronic Care Module</h3>
+                <p style="margin: 16px 0;">
+                    Track heart disease, hypertension, asthma, and other long-term conditions
+                </p>
+                <button class="btn btn-primary" onclick="alert('Chronic care management coming soon!')">
+                    <i class="fas fa-plus"></i> Add Patient to Chronic Care
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/special-care.js"></script>
+</body>
+</html>

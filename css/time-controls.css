@@ -1,0 +1,926 @@
+/* =====================================================
+   TIME MANAGEMENT UI STYLES
+   Styles for time control panels and displays
+   ===================================================== */
+
+/* ==========================================
+   TIME CONTROL PANEL
+   ========================================== */
+
+.time-control-panel {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.time-control-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.time-control-header i {
+    font-size: 24px;
+    color: #3b82f6;
+}
+
+.time-control-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* ==========================================
+   NEXT PATIENT COUNTDOWN
+   ========================================== */
+
+.next-patient-section {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    color: white;
+    text-align: center;
+}
+
+.countdown-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.countdown-label {
+    font-size: 14px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.countdown-time {
+    font-size: 48px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.countdown-time.urgent {
+    color: #fca5a5;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.countdown-time.warning {
+    color: #fcd34d;
+}
+
+.countdown-time.normal {
+    color: #ffffff;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.countdown-patient {
+    font-size: 16px;
+    opacity: 0.95;
+    margin-top: 8px;
+}
+
+/* ==========================================
+   AVERAGE TIME SECTION
+   ========================================== */
+
+.avg-time-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card i {
+    font-size: 32px;
+    color: #3b82f6;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.stat-value.delay-value {
+    color: #f59e0b;
+}
+
+.stat-sublabel {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* ==========================================
+   DELAY CONTROLS
+   ========================================== */
+
+.delay-control-section,
+.break-control-section,
+.consultation-timer-section,
+.queue-impact-section {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.delay-control-section h4,
+.break-control-section h4,
+.consultation-timer-section h4,
+.queue-impact-section h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.delay-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.delay-input-group label {
+    font-size: 14px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.delay-input {
+    width: 100px;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.3s ease;
+}
+
+.delay-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.quick-adjust-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   BREAK SCHEDULING
+   ========================================== */
+
+.break-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-row label {
+    min-width: 100px;
+    font-size: 14px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.time-input,
+.duration-input,
+.reason-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.time-input:focus,
+.duration-input:focus,
+.reason-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.scheduled-breaks {
+    margin-top: 16px;
+}
+
+.no-breaks {
+    text-align: center;
+    padding: 16px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.break-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.break-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.break-info i {
+    color: #f59e0b;
+}
+
+.break-time {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.break-duration {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.break-reason {
+    color: #94a3b8;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ==========================================
+   CONSULTATION TIMER
+   ========================================== */
+
+.timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.timer-display {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    color: #3b82f6;
+    padding: 8px 16px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    min-width: 100px;
+    text-align: center;
+}
+
+/* ==========================================
+   QUEUE IMPACT
+   ========================================== */
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.impact-item {
+    text-align: center;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.impact-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.impact-item i {
+    font-size: 24px;
+    color: #3b82f6;
+    margin-bottom: 8px;
+}
+
+.impact-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.impact-label {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.no-impact {
+    text-align: center;
+    padding: 24px;
+    color: #94a3b8;
+}
+
+/* ==========================================
+   PATIENT QUEUE LIST WITH TIMES
+   ========================================== */
+
+.patient-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.patient-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+}
+
+.patient-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Color coding based on wait time */
+.patient-card.time-green {
+    border-left: 4px solid #22c55e;
+}
+
+.patient-card.time-yellow {
+    border-left: 4px solid #f59e0b;
+}
+
+.patient-card.time-red {
+    border-left: 4px solid #ef4444;
+}
+
+.patient-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.patient-token {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.token-number {
+    font-size: 18px;
+}
+
+.patient-name {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.patient-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-priority {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-emergency {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.patient-time-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.time-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+.time-stat.primary {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1px solid #93c5fd;
+}
+
+.time-stat i {
+    font-size: 20px;
+    color: #3b82f6;
+}
+
+.time-content {
+    flex: 1;
+}
+
+.time-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.time-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.time-slot {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.time-slot i {
+    color: #3b82f6;
+}
+
+/* Time breakdown details */
+.time-breakdown {
+    margin-top: 12px;
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.breakdown-title {
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.breakdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.breakdown-item span:first-child {
+    color: #64748b;
+}
+
+.breakdown-item span:last-child {
+    font-weight: 600;
+}
+
+.patient-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   PATIENT TIME VIEW (Individual Patient)
+   ========================================== */
+
+.patient-time-view {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.status-hero {
+    text-align: center;
+    padding: 32px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.status-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.status-hero h2 {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+}
+
+.token-display {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.main-time-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.time-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.time-main-value {
+    font-size: 56px;
+    font-weight: 700;
+    color: #3b82f6;
+    margin-bottom: 12px;
+}
+
+.time-slot-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.position-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.position-circle {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.position-number {
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.position-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.position-status {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.status-next {
+    color: #22c55e;
+}
+
+.status-soon {
+    color: #f59e0b;
+}
+
+.status-wait {
+    color: #64748b;
+}
+
+.progress-section {
+    margin-bottom: 24px;
+}
+
+.progress-label {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.updates-section {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.update-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.btn-whatsapp:hover {
+    background: #128c7e;
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.info-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-card.warning {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.info-card.info {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.info-card i {
+    font-size: 24px;
+    color: #3b82f6;
+}
+
+.info-card.warning i {
+    color: #f59e0b;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-label {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* ==========================================
+   TOAST NOTIFICATIONS
+   ========================================== */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast-success {
+    border-left: 4px solid #22c55e;
+}
+
+.toast-error {
+    border-left: 4px solid #ef4444;
+}
+
+.toast-info {
+    border-left: 4px solid #3b82f6;
+}
+
+.toast i {
+    font-size: 20px;
+}
+
+.toast-success i {
+    color: #22c55e;
+}
+
+.toast-error i {
+    color: #ef4444;
+}
+
+.toast-info i {
+    color: #3b82f6;
+}
+
+/* ==========================================
+   EMPTY STATES
+   ========================================== */
+
+.empty-queue {
+    text-align: center;
+    padding: 48px 24px;
+    color: #94a3b8;
+}
+
+.empty-queue i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-queue p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+    .avg-time-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .patient-time-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .countdown-time {
+        font-size: 36px;
+    }
+    
+    .time-main-value {
+        font-size: 42px;
+    }
+    
+    .position-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .position-number {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .time-control-panel {
+        padding: 16px;
+    }
+    
+    .quick-adjust-buttons {
+        width: 100%;
+    }
+    
+    .quick-adjust-buttons button {
+        flex: 1;
+    }
+    
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+}
